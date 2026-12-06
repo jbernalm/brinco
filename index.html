@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1d2433">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Brinco</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Inicio -->
+<section id="inicio" class="pantalla activa">
+  <div class="portada">
+    <canvas id="logo" width="16" height="16"></canvas>
+    <h1>Brinco</h1>
+    <p class="lema">Corre, salta y llega a la meta</p>
+    <p class="version" id="versionInicio"></p>
+  </div>
+  <nav class="menu">
+    <button class="btn principal" id="btnJugar">▶ Jugar</button>
+    <button class="btn" data-ir="niveles">Niveles</button>
+    <button class="btn" data-ir="estadisticas">Estadísticas</button>
+    <div class="fila2">
+      <button class="btn" data-ir="ajustes">Ajustes</button>
+      <button class="btn" data-ir="ayuda">Cómo jugar</button>
+    </div>
+  </nav>
+</section>
+
+<!-- Selección de nivel -->
+<section id="niveles" class="pantalla">
+  <header class="barra"><button class="volver" data-volver>‹ Menú</button><h2>Niveles</h2></header>
+  <div class="contenido"><div id="listaNiveles" class="rejilla-niveles"></div></div>
+</section>
+
+<!-- Partida -->
+<section id="partida" class="pantalla">
+  <canvas id="lienzo"></canvas>
+  <div id="tactil"></div>
+  <div id="hud">
+    <span id="hVidas">❤ 5</span>
+    <span id="hMonedas"><i class="moneda"></i> 0</span>
+    <span id="hGemas">◇◇◇</span>
+    <span id="hPuntos" class="centro">0</span>
+    <span id="hTiempo">⏱ 200</span>
+  </div>
+  <button id="btnPausa" aria-label="Pausa">❚❚</button>
+  <div id="controles">
+    <div class="bt" id="bIzq">◀</div>
+    <div class="bt" id="bDer">▶</div>
+    <div class="bt" id="bCorrer">»</div>
+    <div class="bt grande" id="bSaltar">▲</div>
+  </div>
+  <div id="cartel" class="oculto"></div>
+  <div id="capa" class="oculto"><div class="panel" id="capaPanel"></div></div>
+  <div id="girar"><div><div class="icono-girar">📱</div><p>Gira el móvil para jugar</p><button class="btn" id="btnSalirGirar">Salir</button></div></div>
+</section>
+
+<!-- Estadísticas -->
+<section id="estadisticas" class="pantalla">
+  <header class="barra"><button class="volver" data-volver>‹ Menú</button><h2>Estadísticas</h2></header>
+  <div class="contenido">
+    <div id="statsTotales" class="tarjetas"></div>
+    <h3>Por nivel</h3>
+    <div class="tabla-envoltorio"><table id="statsNiveles"></table></div>
+    <button class="btn peligro" id="btnBorrarStats">Borrar estadísticas</button>
+  </div>
+</section>
+
+<!-- Ajustes -->
+<section id="ajustes" class="pantalla">
+  <header class="barra"><button class="volver" data-volver>‹ Menú</button><h2>Ajustes</h2></header>
+  <div class="contenido">
+    <div class="ajuste">
+      <div><strong>Tema</strong></div>
+      <div class="segmentos" data-ajuste="tema">
+        <button data-valor="auto">Automático</button><button data-valor="claro">Claro</button><button data-valor="oscuro">Oscuro</button>
+      </div>
+    </div>
+    <div class="ajuste">
+      <div><strong>Tamaño de los botones</strong></div>
+      <div class="segmentos" data-ajuste="botones">
+        <button data-valor="normal">Normal</button><button data-valor="grande">Grande</button>
+      </div>
+    </div>
+    <label class="ajuste"><div><strong>Correr siempre</strong><small>El personaje corre sin pulsar » y ese botón desaparece.</small></div><input type="checkbox" data-ajuste="correrSiempre"></label>
+    <label class="ajuste"><div><strong>Sonido</strong></div><input type="checkbox" data-ajuste="sonido"></label>
+    <label class="ajuste"><div><strong>Vibración</strong></div><input type="checkbox" data-ajuste="vibracion"></label>
+    <button class="btn peligro" id="btnBorrarTodo">Borrar progreso y estadísticas</button>
+    <p class="version" id="versionAjustes"></p>
+  </div>
+</section>
+
+<!-- Ayuda -->
+<section id="ayuda" class="pantalla">
+  <header class="barra"><button class="volver" data-volver>‹ Menú</button><h2>Cómo jugar</h2></header>
+  <div class="contenido texto">
+    <h3>Objetivo</h3>
+    <p>Lleva a Chispa hasta el mástil de la meta antes de que se acabe el tiempo. Cuanto más arriba toques el mástil, más puntos ganas, y cada segundo que te sobre suma 10 puntos.</p>
+    <h3>Controles</h3>
+    <ul>
+      <li><b>◀ ▶</b> para moverte. Puedes deslizar el pulgar de un botón a otro sin levantarlo.</li>
+      <li><b>▲</b> para saltar. Cuanto más tiempo lo mantengas, más alto saltas.</li>
+      <li><b>»</b> para correr: con carrerilla saltas más lejos. Puedes pulsar » y ▲ a la vez con el mismo pulgar. En Ajustes puedes hacer que corra siempre.</li>
+      <li><b>❚❚</b> o el botón «atrás» de Android pausan la partida. También se pausa sola si sales de la app.</li>
+    </ul>
+    <h3>Enemigos</h3>
+    <div class="leyenda" id="leyendaEnemigos"></div>
+    <h3>Objetos</h3>
+    <ul>
+      <li><b>Monedas:</b> cada 100 te dan una vida.</li>
+      <li><b>Bloques dorados:</b> golpéalos desde abajo con la cabeza. Algunos tienen un casco o un corazón.</li>
+      <li><b>Casco:</b> aguanta un golpe, rompe ladrillos y su linterna ilumina la cueva.</li>
+      <li><b>Corazón:</b> una vida más.</li>
+      <li><b>Gemas:</b> hay 3 escondidas en cada nivel. Alguna está detrás de ladrillos que solo se rompen con el casco.</li>
+      <li><b>Muelles:</b> salta encima para llegar muy alto.</li>
+      <li><b>Bandera gris:</b> punto de control. Si pierdes una vida, vuelves ahí.</li>
+    </ul>
+    <h3>Peligros</h3>
+    <p>Los huecos, el agua, la lava y los pinchos. Las plataformas de madera clara del castillo se caen poco después de pisarlas.</p>
+    <h3>Vidas</h3>
+    <p>Empiezas cada nivel con 5 vidas. Si las pierdes todas, puedes reintentar el nivel desde el principio. Al superar un nivel se desbloquea el siguiente.</p>
+    <h3>Instalarla en el móvil</h3>
+    <p>Abre la página en Chrome y pulsa «⋮ → Instalar aplicación». Así se abre a pantalla completa, en horizontal y funciona sin internet.</p>
+  </div>
+</section>
+
+<script src="niveles.js"></script>
+<script src="juego.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
