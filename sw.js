@@ -3,7 +3,7 @@ const VERSION = 'v2';
 const CACHE = 'brinco-' + VERSION;
 const ARCHIVOS = [
   './', 'index.html', 'styles.css', 'niveles.js', 'juego.js', 'app.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+  'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {
